@@ -104,6 +104,73 @@ python main.py --category it_science --topic "AI 기술 트렌드"
 
 자세한 내용은 **[빠른 시작 가이드](QUICKSTART.md)**를 참고하세요.
 
+## 🐳 Docker로 실행
+
+Docker를 사용하면 환경 설정 없이 바로 실행할 수 있습니다.
+
+### 사전 요구사항
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) 설치
+- 본인의 API 키 (OpenAI 또는 Google)
+- 본인의 네이버 계정
+
+### 1. 환경 설정
+```bash
+# 레포지토리 클론
+git clone https://github.com/nowhereuri/FC_ai_blog_automation.git
+cd FC_ai_blog_automation
+
+# 환경 변수 파일 생성
+cp .env.example .env
+```
+
+`.env` 파일을 열어 필수 항목 입력:
+```env
+# LLM API (둘 중 하나 필수)
+OPENAI_API_KEY=sk-...
+GOOGLE_API_KEY=AIza...
+
+# 네이버 계정 (필수)
+NAVER_ID=본인아이디
+NAVER_PASSWORD=본인비밀번호
+NAVER_BLOG_URL=https://blog.naver.com/본인아이디
+
+# Slack 알림 (선택)
+SLACK_BOT_TOKEN=xoxb-...
+SLACK_CHANNEL_ID=C...
+```
+
+### 2. 실행
+```bash
+# 빌드 및 실행
+docker-compose up
+
+# 백그라운드 실행
+docker-compose up -d
+```
+
+**대시보드 접속:** http://localhost:8501
+
+### 3. CLI 모드 실행
+```bash
+# 단일 카테고리 실행
+docker-compose run --rm app python main.py --category politics
+
+# 전체 카테고리 실행
+docker-compose run --rm app python main.py
+```
+
+### 4. 기타 명령어
+```bash
+# 로그 확인
+docker-compose logs -f
+
+# 중지
+docker-compose down
+
+# 재빌드 (코드 변경 시)
+docker-compose build --no-cache
+```
+
 ## 🏗️ 프로젝트 구조
 
 ```
@@ -195,7 +262,7 @@ python tests/test_integration.py
 5. LangGraph 워크플로우 연결
 
 ## 📝 TODO / 개선 사항
-- [ ] Docker 컨테이너화
+- [x] Docker 컨테이너화
 - [ ] 비동기 처리 (asyncio)
 - [ ] 웹 대시보드 (Flask)
 - [ ] 예약 발행 (cron)
