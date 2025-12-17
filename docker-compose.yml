@@ -1,0 +1,78 @@
+# FC AI Blog Automation - Docker Compose
+# 사용법:
+#   대시보드 실행: docker-compose up
+#   CLI 실행:      docker-compose run --rm app python main.py
+#   백그라운드:    docker-compose up -d
+
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fc-blog-automation
+
+    # 환경 변수 (.env 파일에서 로드)
+    env_file:
+      - .env
+
+    # 추가 환경 변수
+    environment:
+      - HEADLESS_MODE=true
+      - PYTHONUNBUFFERED=1
+
+    # 포트 매핑 (Streamlit 대시보드)
+    ports:
+      - "8501:8501"
+
+    # 볼륨 마운트 (데이터 영속성)
+    volumes:
+      # 데이터 디렉토리 (스크래핑, 생성된 블로그, DB 등)
+      - ./data:/app/data
+      # 로그 디렉토리
+      - ./logs:/app/logs
+      # Chrome 프로필 (로그인 세션 유지)
+      - ./chrome_profile:/app/chrome_profile
+      # Google 인증 파일 (선택적)
+      - ./config/google_credentials.json:/app/config/google_credentials.json:ro
+
+    # 리소스 제한 (선택적)
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 2G
+
+    # 재시작 정책
+    restart: unless-stopped
+
+    # 헬스체크
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # CLI 전용 서비스 (선택적)
+  # 사용: docker-compose run --rm cli python main.py --category politics
+  cli:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fc-blog-cli
+    env_file:
+      - .env
+    environment:
+      - HEADLESS_MODE=true
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./chrome_profile:/app/chrome_profile
+      - ./config/google_credentials.json:/app/config/google_credentials.json:ro
+    entrypoint: ["python"]
+    command: ["main.py", "--help"]
+    profiles:
+      - cli

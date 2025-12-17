@@ -1,0 +1,67 @@
+# FC AI Blog Automation - Docker용 의존성
+# Windows 전용 패키지 제외 버전
+
+# Web scraping
+selenium==4.16.0
+beautifulsoup4==4.12.3
+webdriver-manager==4.0.1
+lxml==5.1.0
+
+# Vector DB and Embedding
+chromadb==0.4.22
+sentence-transformers==2.3.1
+
+# LLM and LangChain
+langchain==0.1.9
+langchain-openai>=0.1.0
+langchain-anthropic==0.1.4
+langchain-google-genai>=2.0.0
+langgraph==0.0.20
+openai>=1.12.0
+anthropic==0.18.1
+
+# Google Gemini / Imagen API
+google-genai>=1.0.0
+
+# Image generation
+Pillow==10.2.0
+
+# Cloudinary (optional)
+cloudinary==1.38.0
+
+# Hugging Face
+huggingface-hub>=0.34.0,<2.0
+transformers>=4.40.0
+diffusers>=0.25.0
+torch>=2.0.0
+torchvision>=0.15.0
+accelerate>=0.17.0
+packaging>=20.0
+
+# Google Drive API (optional)
+google-auth==2.27.0
+google-auth-oauthlib==1.2.0
+google-auth-httplib2==0.2.0
+google-api-python-client==2.116.0
+
+# Slack API
+slack-sdk==3.26.2
+
+# Utilities
+python-dotenv==1.0.1
+requests==2.31.0
+pandas==2.2.0
+pydantic==2.6.1
+pyperclip==1.8.2
+# pywin32>=306  # Windows 전용 - 제외
+# pyautogui>=0.9.54  # GUI 필요 - 제외
+
+# Logging
+loguru==0.7.2
+
+# Dashboard
+streamlit==1.31.0
+
+# Test
+pytest==7.4.4
+pytest-asyncio==0.23.4

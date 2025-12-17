@@ -1,0 +1,44 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.env.local
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 데이터 (볼륨으로 마운트)
+data/
+logs/
+chrome_profile/
+
+# 테스트
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 문서
+docs/
+*.md
+!README.md
+
+# 기타
+.DS_Store
+Thumbs.db
+*.log
