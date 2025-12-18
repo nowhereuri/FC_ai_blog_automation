@@ -37,6 +37,7 @@
 ## 📖 문서
 - **[빠른 시작 가이드](QUICKSTART.md)** - 설치 및 기본 사용법
 - **[아키텍처 문서](ARCHITECTURE.md)** - 시스템 구조 및 설계 원칙
+- **[AWS 배포 가이드](aws/AWS_DEPLOY_GUIDE.md)** - EC2 배포 및 운영
 - **[모듈별 README](modules/)** - 각 모듈 상세 설명
 
 ## 폴더 구조

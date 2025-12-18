@@ -1,0 +1,60 @@
+# ============================================================
+# FC AI Blog Automation - systemd 서비스 파일
+# ============================================================
+# 설치 방법:
+#   sudo cp blog-automation.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable blog-automation
+#   sudo systemctl start blog-automation
+#
+# 관리 명령어:
+#   sudo systemctl status blog-automation   # 상태 확인
+#   sudo systemctl stop blog-automation     # 중지
+#   sudo systemctl restart blog-automation  # 재시작
+#   sudo journalctl -u blog-automation -f   # 로그 확인
+# ============================================================
+
+[Unit]
+Description=FC AI Blog Automation Dashboard
+Documentation=https://github.com/nowhereuri/FC_ai_blog_automation
+After=docker.service network-online.target
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=ubuntu
+Group=docker
+
+# 프로젝트 디렉토리
+WorkingDirectory=/home/ubuntu/FC_ai_blog_automation
+
+# 시작 명령어
+ExecStart=/usr/bin/docker-compose up -d
+
+# 종료 명령어
+ExecStop=/usr/bin/docker-compose down
+
+# 재시작 명령어
+ExecReload=/usr/bin/docker-compose restart
+
+# 환경 변수
+Environment="HOME=/home/ubuntu"
+Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+# 타임아웃 설정 (Docker 빌드 시간 고려)
+TimeoutStartSec=300
+TimeoutStopSec=60
+
+# 재시작 정책
+Restart=on-failure
+RestartSec=10
+
+# 로그 설정
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=blog-automation
+
+[Install]
+WantedBy=multi-user.target
